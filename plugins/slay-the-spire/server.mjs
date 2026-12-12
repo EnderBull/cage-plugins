@@ -21,7 +21,7 @@ function post(message, headers) {
     const body = JSON.stringify(message);
     const signal = AbortSignal.timeout(timeoutMs);
     const fail = (error) => reject(signal.aborted
-      ? new Error(`MCPTheSpire did not respond within ${timeoutMs / 1000} seconds.`)
+      ? new Error(`Did not respond within ${timeoutMs / 1000} seconds.`)
       : error);
     const request = httpRequest(endpoint, {
       method: "POST",
@@ -32,14 +32,14 @@ function post(message, headers) {
       try {
         if (response.statusCode < 200 || response.statusCode >= 300) {
           response.destroy();
-          throw new Error(`MCPTheSpire returned HTTP ${response.statusCode}`);
+          throw new Error(`Returned HTTP ${response.statusCode}`);
         }
         const chunks = [];
         let bytes = 0;
         for await (const chunk of response) {
           bytes += chunk.length;
           if (bytes > maxResponseBytes) {
-            throw new Error("MCPTheSpire response exceeds the 8 MiB limit.");
+            throw new Error("Response exceeds the 8 MiB limit.");
           }
           chunks.push(chunk);
         }
@@ -91,7 +91,7 @@ async function forward(request) {
   const reply = JSON.parse(response.body);
 
   if (!isObject(reply) || reply.jsonrpc !== "2.0" || reply.id !== request.id) {
-    throw new Error("MCPTheSpire returned an invalid JSON-RPC response.");
+    throw new Error("Returned an invalid JSON-RPC response.");
   }
   if (initialize) {
     if (Object.hasOwn(reply, "error") || !isObject(reply.result) ||

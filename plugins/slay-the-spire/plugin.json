@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "description": "Read game state, play cards, and navigate game menus through MCPTheSpire.",
   "engines": { "cage": ">=0.2.0" },
+  "icon": "icon.svg",
   "kind": "host",
   "platforms": ["windows"],
   "permissions": ["network"],
